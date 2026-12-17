@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {changeQuantity,normalizeCart,removeLine,summarize,readCart,writeCart,formatPrice} from './cart.mjs';
+test('adds and increments without mutating the input',()=>{const previous=[{id:'notebook',quantity:1}];assert.deepEqual(changeQuantity(previous,'notebook',2),[{id:'notebook',quantity:3}]);assert.equal(previous[0].quantity,1)});
+test('allows multiple products, preserves order and totals integer cents',()=>{let cart=changeQuantity([],'stand',1);cart=changeQuantity(cart,'notebook',2);cart=changeQuantity(cart,'stand',1);assert.equal(summarize(cart).subtotal,12000);assert.equal(summarize(cart).count,4);assert.equal(formatPrice(12000),'$120.00')});
+test('quantity is clamped and zero removes line',()=>{assert.deepEqual(changeQuantity([],'tray',100),[{id:'tray',quantity:99}]);assert.deepEqual(changeQuantity([{id:'tray',quantity:1}],'tray',-1),[])});
+test('ignores unknown IDs and invalid quantity values',()=>{assert.deepEqual(normalizeCart([{id:'bogus',quantity:1},{id:'ruler',quantity:'1'},{id:'tray',quantity:-1},null]),[]);assert.deepEqual(changeQuantity([],'bogus',1),[])});
+test('caps duplicate persisted lines and recomputes price from catalog',()=>{const cart=[{id:'ruler',quantity:80,price:0},{id:'ruler',quantity:70}];assert.equal(summarize(cart).count,99);assert.equal(summarize(cart).subtotal,118800)});
+test('removal leaves other products intact',()=>assert.deepEqual(removeLine([{id:'stand',quantity:1},{id:'ruler',quantity:1}],'stand'),[{id:'ruler',quantity:1}]));
+test('persistence fails safely for malformed or inaccessible storage',()=>{assert.deepEqual(readCart({getItem:()=>'{bad'}),[]);assert.deepEqual(readCart(null),[]);assert.doesNotThrow(()=>writeCart(null,[]))});
+test('persistence round trips normalized entries',()=>{let content;const storage={getItem:()=>content,setItem:(_,value)=>{content=value}};writeCart(storage,[{id:'ruler',quantity:2}]);assert.deepEqual(readCart(storage),[{id:'ruler',quantity:2}])});
