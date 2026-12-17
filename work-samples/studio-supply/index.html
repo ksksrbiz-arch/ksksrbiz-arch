@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Supply — frontend demonstration</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a href="#catalog" class="skip-link">Skip to products</a>
+  <header class="site-header"><div class="wrap site-header__inner"><span class="site-header__brand">Studio Supply</span><span class="site-header__note">Independent demo · no orders or payments</span></div></header>
+  <main class="wrap">
+    <section class="intro"><p class="intro__eyebrow">Workspace essentials</p><h1>Tools for a better desk.</h1><p>Explore the catalog and assemble a sample order. Changes are saved locally.</p></section>
+    <div class="layout">
+      <section aria-labelledby="catalog" class="catalog"><div class="catalog__heading"><h2 id="catalog">Products</h2><label class="filter">Category<select id="category"><option value="all">All products</option><option value="tools">Tools</option><option value="organization">Organization</option></select></label></div><div id="products" class="catalog__grid"></div></section>
+      <section class="cart" aria-labelledby="cart-heading"><div class="cart__header"><h2 id="cart-heading">Your sample order</h2><span id="cart-count">0 items</span></div>
+        <p id="empty" class="cart__empty">Your order is empty.</p><ul class="cart__list" id="cart-lines"></ul>
+        <div class="cart__total"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><button id="clear" class="button button--secondary" type="button" disabled>Clear order</button>
+        <p class="cart__notice">Demonstration only. No checkout or external data collection.</p>
+      </section>
+    </div>
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <footer class="wrap site-footer">1Commerce LLC · independent, AI-assisted frontend work sample</footer>
+  <template id="product-template"><article class="product"><span class="product__category" data-field="category"></span><h3 class="product__name" data-field="name"></h3><p class="product__description" data-field="description"></p><div class="product__bottom"><strong data-field="price"></strong><button class="button" type="button" data-action="add">Add</button></div></article></template>
+  <template id="line-template"><li class="cart-line"><div><strong data-field="name"></strong><span class="cart-line__price" data-field="price"></span></div><div class="cart-line__actions"><button class="quantity-button" data-action="decrease" type="button">−</button><span data-field="quantity"></span><button class="quantity-button" data-action="increase" type="button">+</button><button class="cart-line__remove" data-action="remove" type="button">Remove</button></div></li></template>
+</body>
+</html>
